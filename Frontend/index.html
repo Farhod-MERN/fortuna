@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fortuna Biznes — Korporativ Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Excel fayllar bilan ishlash uchun kutubxona -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- 1. AUTHENTICATION (KIRISH & RO'YXATDAN O'TISH) -->
+  <!-- ========================================== -->
+  <div class="auth-container" id="authContainer">
+    
+    <!-- TIZIMGA KIRISH (SIGN IN CARD) -->
+    <div class="auth-card" id="signInCard">
+      <div class="auth-header">
+        <img src="images/logo.jpg" alt="Fortuna Biznes" class="auth-logo-img">
+        <h2>Fortuna Biznes</h2>
+        <p>Tizimga kirish</p>
+      </div>
+      <form id="signInForm" onsubmit="handleSignIn(event)">
+        <div class="form-group">
+          <label for="loginPinfl">PINFL (14 xonali son)</label>
+          <input type="text" id="loginPinfl" required pattern="\d{14}" placeholder="Kiritish...">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Parol</label>
+          <input type="password" id="loginPassword" required placeholder="******">
+        </div>
+        <button type="submit" class="btn btn-red btn-block">Kirish</button>
+      </form>
+      <div class="auth-footer">
+        Sizda profil yo'qmi? <a href="#" onclick="toggleAuth(false); return false;">Ro'yxatdan o'tish</a>
+      </div>
+    </div>
+
+    <!-- RO'YXATDAN O'TISH (SIGN UP CARD) -->
+    <div class="auth-card hidden" id="signUpCard">
+      <div class="auth-header">
+        <img src="images/logo.jpg" alt="Fortuna Biznes" class="auth-logo-img">
+        <h2>Ro'yxatdan o'tish</h2>
+        <p>Yangi xodim sifatida profil yaratish</p>
+      </div>
+      <form id="signUpForm" onsubmit="handleSignUp(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="regIsm">Ism</label>
+            <input type="text" id="regIsm" required placeholder="Ismingiz">
+          </div>
+          <div class="form-group">
+            <label for="regFamiliya">Familiya</label>
+            <input type="text" id="regFamiliya" required placeholder="Familiyangiz">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="regPinfl">PINFL (Tizimda login bo'ladi)</label>
+          <input type="text" id="regPinfl" required pattern="\d{14}" placeholder="14 xonali raqam">
+        </div>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="regBolim">Bo'lim</label>
+            <select id="regBolim" required>
+              <option value="" disabled selected>Tanlang</option>
+              <option value="Moliya bo'limi">Moliya bo'limi</option>
+              <option value="IT bo'limi">IT bo'limi</option>
+              <option value="HR bo'limi">HR bo'limi</option>
+              <option value="Sotuv bo'limi">Sotuv bo'limi</option>
+              <option value="Marketing bo'limi">Marketing bo'limi</option>
+              <option value="Yuridik bo'lim">Yuridik bo'lim</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regLavozim">Lavozim</label>
+            <select id="regLavozim" required>
+              <option value="" disabled selected>Tanlang</option>
+              <option value="Bosh hisobchi">Bosh hisobchi</option>
+              <option value="Hisobchi">Hisobchi</option>
+              <option value="Bosh dasturchi">Bosh dasturchi</option>
+              <option value="Kichik dasturchi">Kichik dasturchi</option>
+              <option value="HR Menejer">HR Menejer</option>
+              <option value="Sotuv menejeri">Sotuv menejeri</option>
+              <option value="Yurist">Yurist</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="regPassword">Parol yarating</label>
+          <input type="password" id="regPassword" required placeholder="Kamida 6 ta belgi">
+        </div>
+        
+        <button type="submit" class="btn btn-blue btn-block">Ro'yxatdan o'tish</button>
+      </form>
+      <div class="auth-footer">
+        Profilingiz bormi? <a href="#" onclick="toggleAuth(true); return false;">Tizimga kirish</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. MAIN APP CONTAINER -->
+  <!-- ========================================== -->
+  <div class="app hidden" id="mainApp">
+
+    <!-- TOPBAR / NAVIGATSIYA -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="images/logo.jpg" alt="Logo" class="topbar-logo-img">
+        <div class="brand-text">
+          <div class="name">FORTUNA <b style="color: red;">BIZNES</b></div>
+          <div class="sub">Korporativ Portal</div>
+        </div>
+      </div>
+
+      <!-- NAVIGATSIYA LINKLARI -->
+      <nav class="main-nav">
+        <button class="nav-link active" id="nav-btn-employees" onclick="switchTab('employees')">👥 Xodimlar</button>
+        <button class="nav-link" id="nav-btn-news" onclick="switchTab('news')">📰 Yangiliklar</button>
+        <button class="nav-link" id="nav-btn-tasks" onclick="switchTab('tasks')">🎯 Topshiriqlar <span class="badge" id="taskBadge">0</span></button>
+        <button class="nav-link user-only" id="nav-btn-profile" onclick="switchTab('profile')">👤 Shaxsiy sahifa</button>
+        <button class="nav-link admin-only hidden" id="nav-btn-chat" onclick="switchTab('chat')">💬 Muloqot (Chat)</button>
+      </nav>
+
+      <!-- FOYDALANUVCHI BILAN ISHLASH PANEL -->
+      <div class="user-profile-btn" onclick="handleHeaderProfileClick()">
+        <img id="headerUserAvatar" class="header-avatar" src="https://placehold.co/40x40/1F3864/ffffff?text=U" alt="Avatar">
+        <div class="user-info">
+          <span class="user-name" id="currentUserName">Aliyev Vali</span>
+          <span class="user-role" id="currentUserRole">Xodim</span>
+        </div>
+        <button class="btn btn-logout" onclick="event.stopPropagation(); logout()">Chiqish ↩</button>
+      </div>
+    </header>
+
+    <!-- ASOSIY BO'LIMLAR CONTENTI -->
+    <main class="content">
+
+      <!-- TAB 1: XODIMLAR RO'YXATI -->
+      <section id="tab-employees" class="tab-content active">
+        <div class="section-header">
+          <h2>Xodimlar ma'lumoti</h2>
+          <div class="admin-only actions-panel hidden" id="adminEmpActions">
+            <input type="file" id="excelFileInput" accept=".xlsx, .xls" style="display: none;" onchange="handleFileImport(event)">
+            <button class="btn btn-blue" onclick="triggerImport()">📥 MongoDB Import</button>
+            <button class="btn btn-red" onclick="openAddModal()">➕ Yangi xodim</button>
+            <button class="btn btn-green" onclick="exportToExcel()">📤 Yuklab olish</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <!-- Chap ustun: Qidiruv va Ro'yxat -->
+          <div class="panel">
+            <input id="searchInput" class="search-input" placeholder="Ism, familiya yoki PINFL..." oninput="onSearch(this.value)">
+            <select id="deptFilter" class="dept-filter" onchange="onDeptChange(this.value)">
+              <option value="all">Barcha bo'limlar</option>
+              <option value="Moliya bo'limi">Moliya bo'limi</option>
+              <option value="IT bo'limi">IT bo'limi</option>
+              <option value="HR bo'limi">HR bo'limi</option>
+              <option value="Sotuv bo'limi">Sotuv bo'limi</option>
+              <option value="Marketing bo'limi">Marketing bo'limi</option>
+              <option value="Yuridik bo'lim">Yuridik bo'lim</option>
+            </select>
+            <div class="result-count" id="resultCount">0 ta xodim topildi</div>
+            
+            <div class="emp-list" id="empList"></div>
+          </div>
+
+          <!-- O'ng ustun: Batafsil karta -->
+          <div class="panel detail" id="detailPanel">
+            <div class="empty-state">
+              <p>Batafsil ma'lumotni ko'rish uchun chap tomondagi ro'yxatdan xodimni tanlang.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: YANGILIKLAR -->
+      <section id="tab-news" class="tab-content">
+        <div class="section-header">
+          <h2>Kompaniya Yangiliklari</h2>
+          <div class="admin-only hidden" id="adminNewsActions">
+            <button class="btn btn-red" onclick="openNewsModal()">➕ Yangilik qo'shish</button>
+          </div>
+        </div>
+        <div class="news-grid" id="newsContainer"></div>
+      </section>
+
+      <!-- TAB 3: TOPSHIRIQLAR VA CHAT (XODIM UCHUN) -->
+      <section id="tab-tasks" class="tab-content">
+        <div class="section-header">
+          <h2>Topshiriqlar va Rahbariyat bilan muloqot</h2>
+          <div class="admin-only hidden" id="adminTaskActions">
+            <button class="btn btn-blue" onclick="openTaskModal()">✉️ Xodimga topshiriq yuborish</button>
+          </div>
+        </div>
+        
+        <div class="task-layout-grid">
+          <!-- Chap tomonda topshiriqlar ro'yxati -->
+          <div class="panel">
+            <h3>Topshiriqlar ro'yxati</h3>
+            <div class="tasks-list" id="tasksContainer" style="margin-top: 15px;"></div>
+          </div>
+
+          <!-- O'ng tomonda Xodim uchun Admin bilan bevosita Chat (Faqat xodimga ko'rinadi) -->
+          <div class="panel user-only chat-block-container">
+            <h3>💬 Rahbariyat bilan tezkor aloqa</h3>
+            <div class="chat-box" id="userChatBox">
+              <div class="chat-messages" id="userChatMessages">
+                <div class="empty-state">Yozishmalar mavjud emas. Xabar yuboring...</div>
+              </div>
+              <div class="chat-input-area">
+                <input type="text" id="userChatMessage" placeholder="Xabaringizni yozing...">
+                <label for="userChatFile" class="chat-file-label">📎</label>
+                <input type="file" id="userChatFile" style="display: none;" onchange="uploadChatFile('user')">
+                <button class="btn btn-red" onclick="sendMessageFromUser()">Yuborish</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SHAXSIY SAHIFA (FAQAT XODIM UCHUN) -->
+      <section id="tab-profile" class="tab-content user-only">
+        <div class="section-header">
+          <h2>Mening profilim</h2>
+        </div>
+        
+        <div class="profile-container">
+          <!-- Sidebar: Avatar & Ma'lumot vizualizatsiyasi -->
+          <div class="profile-sidebar-card">
+            <div class="avatar-container">
+              <div class="avatar-ring">
+                <img id="profileAvatar" src="https://placehold.co/150x150/1F3864/ffffff?text=User" alt="Avatar">
+              </div>
+              <label for="avatarUploadInput" class="custom-avatar-btn">
+                <span>📸 Rasm yuklash</span>
+              </label>
+              <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+            </div>
+            
+            <div class="sidebar-user-details">
+              <h3 id="profileFullName">Foydalanuvchi</h3>
+              <p id="profileBadge" class="user-role-badge">Xodim</p>
+            </div>
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-meta-list">
+              <div class="sidebar-meta-item">
+                <span class="meta-label">Ish joyi:</span>
+                <span class="meta-val">Fortuna Biznes</span>
+              </div>
+              <div class="sidebar-meta-item">
+                <span class="meta-label">Status:</span>
+                <span class="meta-val status-active">● Faol</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ma'lumotlarni tahrirlash formasi -->
+          <div class="profile-details-card">
+            <form id="profileForm" onsubmit="saveOwnProfile(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Ismi</label>
+                  <input type="text" id="profIsm" required>
+                </div>
+                <div class="form-group">
+                  <label>Familiyasi</label>
+                  <input type="text" id="profFamiliya" required>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>PINFL (Tahrirlab bo'lmaydi)</label>
+                  <input type="text" id="profPinfl" readonly style="background-color: #e2e8f0; cursor: not-allowed;">
+                </div>
+                <div class="form-group">
+                  <label>Telefon raqami</label>
+                  <input type="text" id="profPhone" placeholder="+998 (99) 123-45-67">
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Tug'ilgan kuni va yili</label>
+                  <input type="date" id="profBirthDate">
+                </div>
+                <div class="form-group">
+                  <label>Tugallagan universiteti (OTM)</label>
+                  <input type="text" id="profUniversity" placeholder="Masalan: TATU, O'zMU">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Yashash manzili</label>
+                <input type="text" id="profAddress" placeholder="Yashash manzilingizni kiriting">
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Bo'limi (O'zgartirib bo'lmaydi)</label>
+                  <input type="text" id="profBolim" readonly style="background-color: #e2e8f0; cursor: not-allowed;">
+                </div>
+                <div class="form-group">
+                  <label>Lavozimi (O'zgartirib bo'lmaydi)</label>
+                  <input type="text" id="profLavozim" readonly style="background-color: #e2e8f0; cursor: not-allowed;">
+                </div>
+              </div>
+
+              <!-- Ishga kirgan vaqt (Endi ro'yxatdan o'tishda emas, shu yerda kiritiladi) -->
+              <div class="form-group">
+                <label>Ishga kirgan sana *</label>
+                <input type="date" id="profIshSana" required>
+              </div>
+
+              <div class="form-group">
+                <label>Kuchli jihatlaringiz (vergul bilan ajrating)</label>
+                <input type="text" id="profKuchli" placeholder="Masalan: HTML, CSS, JavaScript">
+              </div>
+
+              <div class="profile-actions">
+                <button type="submit" class="btn btn-green">💾 O'zgarishlarni saqlash</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ADMIN CHAT SAHIFASI (SHAXSIY SAHIFA O'RNIGA) -->
+      <section id="tab-chat" class="tab-content admin-only hidden">
+        <div class="section-header">
+          <h2>💬 Xodimlar bilan tezkor muloqot tizimi</h2>
+        </div>
+        <div class="admin-chat-layout">
+          <!-- Chap tomonda xodimlardan birini tanlash va qidirish -->
+          <div class="panel">
+            <input type="text" id="adminChatSearch" class="search-input" placeholder="Muloqot qilish uchun xodimni qidirish..." oninput="filterAdminChatUsers(this.value)">
+            <div class="admin-chat-users-list" id="adminChatUsersContainer"></div>
+          </div>
+
+          <!-- O'ng tomonda chat oynasi -->
+          <div class="panel chat-block-container">
+            <div id="adminChatHeader" style="margin-bottom: 15px; font-weight: bold; font-size: 16px; color: var(--blue-primary);">
+              Xodimni tanlang...
+            </div>
+            <div class="chat-box disabled" id="adminChatBox">
+              <div class="chat-messages" id="adminChatMessages">
+                <div class="empty-state">Suhbatni boshlash uchun chap tomondan xodimni tanlang.</div>
+              </div>
+              <div class="chat-input-area">
+                <input type="text" id="adminChatMessage" placeholder="Xabaringizni yozing..." disabled>
+                <label for="adminChatFile" class="chat-file-label">📎</label>
+                <input type="file" id="adminChatFile" style="display: none;" onchange="uploadChatFile('admin')" disabled>
+                <button class="btn btn-red" id="adminChatSendBtn" onclick="sendMessageFromAdmin()" disabled>Yuborish</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODALLAR -->
+  <!-- ========================================== -->
+
+  <!-- ADMIN TOMONIDAN XODIM QO'SHISH VA TAHRIRLASH -->
+  <div class="modal-overlay" id="employeeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Xodim ma'lumotlarini tahrirlash</h3>
+        <span class="close-btn" onclick="closeModal('employeeModal')">&times;</span>
+      </div>
+      <form id="employeeForm" onsubmit="saveEmployee(event)">
+        <input type="hidden" id="formEmployeeId">
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Ismi *</label>
+            <input type="text" id="formIsm" required>
+          </div>
+          <div class="form-group">
+            <label>Familiyasi *</label>
+            <input type="text" id="formFamiliya" required>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>PINFL (Tizim logini) *</label>
+            <input type="text" id="formPinfl" required pattern="\d{14}">
+          </div>
+          <div class="form-group">
+            <label>Telefon raqami</label>
+            <input type="text" id="formPhone">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Bo'limi *</label>
+            <select id="formBolim" required>
+              <option value="Moliya bo'limi">Moliya bo'limi</option>
+              <option value="IT bo'limi">IT bo'limi</option>
+              <option value="HR bo'limi">HR bo'limi</option>
+              <option value="Sotuv bo'limi">Sotuv bo'limi</option>
+              <option value="Marketing bo'limi">Marketing bo'limi</option>
+              <option value="Yuridik bo'lim">Yuridik bo'lim</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Lavozimi *</label>
+            <select id="formLavozim" required>
+              <option value="Bosh hisobchi">Bosh hisobchi</option>
+              <option value="Hisobchi">Hisobchi</option>
+              <option value="Bosh dasturchi">Bosh dasturchi</option>
+              <option value="Kichik dasturchi">Kichik dasturchi</option>
+              <option value="HR Menejer">HR Menejer</option>
+              <option value="Sotuv menejeri">Sotuv menejeri</option>
+              <option value="Yurist">Yurist</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tug'ilgan sana</label>
+            <input type="date" id="formBirthDate">
+          </div>
+          <div class="form-group">
+            <label>Universiteti</label>
+            <input type="text" id="formUniversity">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Yashash manzili</label>
+          <input type="text" id="formAddress">
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Ishga kirgan sanasi</label>
+            <input type="date" id="formIshSana">
+          </div>
+          <div class="form-group">
+            <label>Roli (Tizim huquqi)</label>
+            <select id="formRole">
+              <option value="Xodim">Xodim</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Kuchli jihatlari (vergul bilan)</label>
+          <input type="text" id="formKuchli">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('employeeModal')">Bekor qilish</button>
+          <button type="submit" class="btn btn-red">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- YANGILIK QO'SHISH VA TAHRIRLASH (ADMIN) -->
+  <div class="modal-overlay" id="newsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="newsModalTitle">Yangi yangilik yuborish</h3>
+        <span class="close-btn" onclick="closeModal('newsModal')">&times;</span>
+      </div>
+      <form id="newsForm" onsubmit="saveNews(event)">
+        <input type="hidden" id="formNewsId">
+        <div class="form-group">
+          <label>Mavzu *</label>
+          <input type="text" id="newsTitle" required placeholder="Masalan: Muhim e'lon...">
+        </div>
+        <div class="form-group">
+          <label>Kategoriya / Teg *</label>
+          <input type="text" id="newsTag" required placeholder="E'lon, Tadbir, O'zgarish...">
+        </div>
+        <div class="form-group">
+          <label>Yangilik batafsil matni *</label>
+          <textarea id="newsBody" rows="5" required placeholder="Matnni kiriting..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('newsModal')">Bekor qilish</button>
+          <button type="submit" class="btn btn-red">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOPSHIRIQ YUBORISH (ADMIN) -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Xodimga topshiriq yuborish</h3>
+        <span class="close-btn" onclick="closeModal('taskModal')">&times;</span>
+      </div>
+      <form id="taskForm" onsubmit="sendTask(event)">
+        
+        <!-- XODIMNI TEZKOR QIDIRISH VA TANLASH -->
+        <div class="form-group" style="position: relative;">
+          <label>Xodimni tanlang *</label>
+          <input type="text" id="taskSearchInput" class="search-input" placeholder="Xodim ismini yozib qidiring..." oninput="filterTaskAssigneeDropdown(this.value)">
+          <select id="taskAssignee" required size="5" style="margin-top: 5px; max-height: 120px; overflow-y: auto;"></select>
+        </div>
+
+        <div class="form-group">
+          <label>Topshiriq nomi *</label>
+          <input type="text" id="taskTitle" required placeholder="Sotuv tahlilini qilish">
+        </div>
+        <div class="form-group">
+          <label>Topshiriq mazmuni *</label>
+          <textarea id="taskDesc" rows="4" required placeholder="Vazifaga oid ma'lumotlar..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Oxirgi muddat (Deadline) *</label>
+          <input type="date" id="taskDeadline" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('taskModal')">Bekor qilish</button>
+          <button type="submit" class="btn btn-blue">Yuborish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- YANGILIK BATAFSIL OYNAsi -->
+  <div class="modal-overlay" id="newsDetailModal">
+    <div class="modal detail-modal">
+      <div class="modal-header">
+        <span class="detail-news-tag" id="detailNewsTag">Teg</span>
+        <span class="close-btn" onclick="closeModal('newsDetailModal')">&times;</span>
+      </div>
+      <div class="detail-modal-body">
+        <h2 id="detailNewsTitle" class="detail-news-title">Nomi</h2>
+        <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+          <p class="detail-news-meta" id="detailNewsMeta">Sana: --</p>
+          <p class="detail-news-meta" id="detailNewsViews">👁️ 0 marta o'qildi</p>
+        </div>
+        <hr class="divider">
+        <p class="detail-news-text" id="detailNewsText">Batafsil matn...</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('newsDetailModal')">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1088 @@
+/* ========================================== */
+/* KO'P FUNKSIYALI CSS STIL TIZIMI */
+/* ========================================== */
+
+:root {
+  --blue-primary: #1F3864;
+  --blue-secondary: #2C4D82;
+  --red-primary: #B22222;
+  --red-hover: #8B0000;
+  --bg-main: #F1F5F9;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --border-color: #CBD5E1;
+  --success-color: #10B981;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--blue-primary);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LOGOLAR */
+.auth-logo-img {
+  width: 130px;
+  height: auto;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.topbar-logo-img {
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* ========================================== */
+/* AUTHENTICATION EKRONI */
+/* ========================================== */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.auth-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  padding: 35px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.auth-header h2 {
+  color: var(--blue-primary);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.auth-header p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.auth-footer a {
+  color: var(--red-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================== */
+/* APPLIKATSIYA LAYOUT & TOPBAR */
+/* ========================================== */
+.app {
+  background-color: var(--bg-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 30px;
+  border-bottom: 2px solid #E2E8F0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-text .name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--blue-primary);
+}
+
+.brand-text .sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.main-nav {
+  display: flex;
+  gap: 5px;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  background: #F1F5F9;
+  color: var(--blue-primary);
+}
+
+.nav-link.active {
+  background: var(--blue-primary);
+  color: #FFFFFF;
+}
+
+.user-profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.user-profile-btn:hover {
+  background: #F1F5F9;
+}
+
+.header-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--blue-primary);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue-primary);
+}
+
+.user-role {
+  font-size: 10px;
+  color: var(--red-primary);
+  font-weight: 600;
+}
+
+/* ========================================== */
+/* FORM GROUP & INPUTLAR */
+/* ========================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-main);
+}
+
+.form-group input, 
+.form-group textarea, 
+.form-group select {
+  width: 100% !important;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #F8FAFC;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus, 
+.form-group select:focus {
+  border-color: var(--blue-primary);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(31, 56, 100, 0.1);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  width: 100%;
+}
+
+/* ========================================== */
+/* TUGMALAR (BUTTONS) */
+/* ========================================== */
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.btn-red {
+  background-color: var(--red-primary);
+  color: #FFFFFF;
+}
+
+.btn-red:hover {
+  background-color: var(--red-hover);
+}
+
+.btn-blue {
+  background-color: var(--blue-primary);
+  color: #FFFFFF;
+}
+
+.btn-blue:hover {
+  background-color: var(--blue-secondary);
+}
+
+.btn-green {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.btn-green:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: #E2E8F0;
+  color: var(--text-main);
+}
+
+.btn-secondary:hover {
+  background-color: #CBD5E1;
+}
+
+.btn-logout {
+  padding: 5px 10px;
+  font-size: 11px;
+  background-color: #F1F5F9;
+  color: var(--red-primary);
+  border: 1px solid #E2E8F0;
+  border-radius: 5px;
+}
+
+.btn-logout:hover {
+  background-color: var(--red-primary);
+  color: white;
+}
+
+/* ========================================== */
+/* ASOSIY SAHIFALAR VA PANEL JADVAL */
+/* ========================================== */
+.content {
+  padding: 30px;
+  flex: 1;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-header h2 {
+  font-size: 24px;
+  color: var(--blue-primary);
+  font-weight: 800;
+}
+
+.actions-panel {
+  display: flex;
+  gap: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 25px;
+}
+
+.panel {
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #E2E8F0;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.dept-filter {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1.5px solid #E2E8F0;
+  margin-bottom: 15px;
+}
+
+.result-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.emp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 550px;
+  overflow-y: auto;
+}
+
+.emp-card-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #F8FAFC;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.emp-card-row:hover {
+  border-color: var(--blue-primary);
+  background-color: #F1F5F9;
+}
+
+.emp-card-row.selected {
+  background-color: #EFF6FF;
+  border-color: var(--blue-primary);
+}
+
+.row-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.row-info h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue-primary);
+}
+
+.row-info p {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ========================================== */
+/* XODIM BATAFLIL O'NG PANEL */
+/* ========================================== */
+.detail {
+  min-height: 400px;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 20px;
+}
+
+.detail-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.detail-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--blue-primary);
+}
+
+.detail-names h3 {
+  font-size: 20px;
+  color: var(--blue-primary);
+  font-weight: 800;
+}
+
+.detail-names p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.info-item {
+  background: #F8FAFC;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+}
+
+.info-item label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.info-item span {
+  font-size: 14px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.skills-wrapper {
+  margin-top: 25px;
+}
+
+.skills-wrapper h4 {
+  font-size: 14px;
+  color: var(--blue-primary);
+  margin-bottom: 10px;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  background: #EFF6FF;
+  color: var(--blue-primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 100px;
+}
+
+/* ========================================== */
+/* SHAXSIY SAHIFA SIDEBAR DIZAYNI */
+/* ========================================== */
+.profile-container {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.profile-sidebar-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 35px 24px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(31, 56, 100, 0.05);
+  border: 1px solid #E2E8F0;
+  height: fit-content;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-sidebar-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--blue-primary), var(--red-primary));
+}
+
+.avatar-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 20px auto;
+}
+
+.avatar-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--red-primary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+#profileAvatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: white;
+  border: 3px solid #FFFFFF;
+}
+
+.custom-avatar-btn {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--blue-primary);
+  color: #FFFFFF;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  border: 1.5px solid #FFFFFF;
+}
+
+.custom-avatar-btn:hover {
+  background-color: var(--red-primary);
+  transform: translateX(-50%) scale(1.05);
+}
+
+.sidebar-user-details h3 {
+  font-size: 20px;
+  color: var(--blue-primary);
+  font-weight: 800;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.user-role-badge {
+  display: inline-block;
+  background-color: #FEF2F2;
+  color: var(--red-primary);
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(178, 34, 34, 0.1);
+}
+
+.sidebar-divider {
+  border: 0;
+  height: 1px;
+  background-color: #E2E8F0;
+  margin: 25px 0;
+}
+
+.sidebar-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.sidebar-meta-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  padding: 8px 12px;
+  background-color: #F8FAFC;
+  border-radius: 8px;
+  border: 1px solid #F1F5F9;
+}
+
+.meta-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.meta-val {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.meta-val.status-active {
+  color: var(--success-color);
+}
+
+.profile-details-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  border: 1px solid #E2E8F0;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* ========================================== */
+/* TOPSHIRIQLAR & CHAT LAYOUT GRID (YANGI) */
+/* ========================================== */
+.task-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+/* ========================================== */
+/* CHAT BOX STIL INTEGRATSIYASI */
+/* ========================================== */
+.chat-block-container {
+  display: flex;
+  flex-direction: column;
+  height: 520px;
+}
+
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: #F8FAFC;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.chat-box.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg-wrapper {
+  display: flex;
+  flex-direction: column;
+  max-width: 75%;
+}
+
+.msg-wrapper.my-msg {
+  align-self: flex-end;
+}
+
+.msg-wrapper.other-msg {
+  align-self: flex-start;
+}
+
+.msg-bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.my-msg .msg-bubble {
+  background: var(--blue-primary);
+  color: white;
+  border-bottom-right-radius: 2px;
+}
+
+.other-msg .msg-bubble {
+  background: #E2E8F0;
+  color: var(--text-main);
+  border-bottom-left-radius: 2px;
+}
+
+.msg-file-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.msg-img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.msg-time {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  align-self: flex-end;
+}
+
+.chat-input-area {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: white;
+  border-top: 1px solid #E2E8F0;
+  gap: 10px;
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  outline: none;
+}
+
+.chat-file-label {
+  font-size: 20px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+
+.chat-file-label:hover {
+  background: #E2E8F0;
+}
+
+/* ========================================== */
+/* ADMIN CHAT SAHIFASI LAYOUT (YANGI) */
+/* ========================================== */
+.admin-chat-layout {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 25px;
+  height: 550px;
+}
+
+.admin-chat-users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 430px;
+  overflow-y: auto;
+}
+
+.admin-chat-user-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: #F8FAFC;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-chat-user-row:hover, .admin-chat-user-row.active {
+  background: #EFF6FF;
+  border-color: var(--blue-primary);
+}
+
+/* ========================================== */
+/* MODAL OYNALAR (OVERLAYS) */
+/* ========================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background: #FFFFFF;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 650px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  color: var(--blue-primary);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.close-btn {
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.close-btn:hover {
+  color: var(--red-primary);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #E2E8F0;
+  padding-top: 15px;
+  margin-top: 20px;
+}
+
+/* ========================================== */
+/* YANGILIKLAR SAHIFASI (NEWS) */
+/* ========================================== */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.news-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.news-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.news-tag {
+  background: #FEF2F2;
+  color: var(--red-primary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 100px;
+  align-self: flex-start;
+  margin-bottom: 10px;
+}
+
+.news-card h3 {
+  font-size: 16px;
+  color: var(--blue-primary);
+  margin-bottom: 10px;
+}
+
+.news-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.news-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  border-top: 1px solid #F1F5F9;
+  padding-top: 10px;
+}
+
+/* ========================================== */
+/* TOPSHIRIQLAR STILI */
+/* ========================================== */
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task-item {
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.01);
+}
+
+.task-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.task-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue-primary);
+}
+
+.task-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.task-meta {
+  font-size: 11px;
+  color: var(--red-primary);
+  font-weight: 600;
+}
+
+.task-status-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  background-color: #FEF2F2;
+  color: var(--red-primary);
+}
+
+.task-status-btn.completed {
+  background-color: #ECFDF5;
+  color: var(--success-color);
+  cursor: default;
+}
+
+.badge {
+  background: var(--red-primary);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* MOBIL VA EKRO'NLAR ADAPTIVLIGI */
+@media (max-width: 900px) {
+  .grid, .task-layout-grid, .admin-chat-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .topbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .profile-container {
+    grid-template-columns: 1fr;
+  }
+}
